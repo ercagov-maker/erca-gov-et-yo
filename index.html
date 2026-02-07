@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ministry of Revenue Receipt</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            /* Default font for Amharic */
+            font-family: "Nyala", "Abyssinica SIL", serif;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding-top: 20px;
+        }
+
+        .receipt-container {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 26px;
+            margin: 0 0 10px 0;
+            font-weight: bold;
+        }
+
+        /* Extremely tight vertical spacing */
+        .line {
+            margin: 0;
+            padding: 0;
+            line-height: 1.0; 
+            font-size: 22px;
+            display: block;
+            margin-bottom: 2px; /* Micro-adjustment for line gap */
+        }
+
+        /* This forces Numbers and English to be Times New Roman */
+        .tnr {
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .footer {
+            margin-top: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="receipt-container">
+        <h1>Ministry of Revenue: Valid Receipt</h1>
+
+        <span class="line">የደረሰኝ መለያ ቁጥር: <span id="invoice-num" class="tnr">0000851</span></span>
+        
+        <span class="line">የግብር ከፋይ መለያ ቁጥር: <span class="tnr">0065964513</span></span>
+        
+        <span class="line">የደረሰኝ ዓይነት: <span class="tnr">CASH SALES INVOICE/VAT</span></span>
+        
+        <span class="line">የግብር ከፋይ ስም: ዮርዳኖስ አስመሮም ብርሀነመስቀል</span>
+        
+        <span class="line">የግብር ከፋይ ታክስ ማዕከል: <span class="tnr">ARADA NO.1 MEDIUM TAXPAYERS BRANCH OFFICE</span></span>
+        
+        <span class="line">የቫት/VAT/ መለያ ቁጥር: <span class="tnr">12640907119</span></span>
+        
+        <span class="line">የቫት/VAT/ ቁጥር: <span class="tnr">389271119</span></span>
+        
+        <div class="footer">
+            <span class="line">የማተሚያ ቤት ስም: <span class="tnr">BERHANENA SELAM PRINTING ENTERPRISE</span></span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Automatically updates the invoice number based on the URL.
+         * Usage: yourlink.com/?invoice=00355
+         */
+        function updateInvoice() {
+            const urlParams = new URLSearchParams(window.location.search);
+            let invoiceValue = null;
+
+            // Search for "invoice" in any case (Invoice, invoice, INVOICE)
+            for (const [key, value] of urlParams) {
+                if (key.toLowerCase() === 'invoice') {
+                    invoiceValue = value;
+                    break;
+                }
+            }
+
+            // If a number was found, update the page
+            if (invoiceValue) {
+                document.getElementById('invoice-num').textContent = invoiceValue;
+            }
+        }
+
+        // Run the function as soon as the page loads
+        window.onload = updateInvoice;
+    </script>
+</body>
+</html>
